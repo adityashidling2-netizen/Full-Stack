@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+     <style>
+        body {
+            background-color: rgb(39, 89, 112);
+            font-family: Arial;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: rgb(80, 80, 145);
+            text-align: center;
+        }
+        
+        h2 {
+            color: rgb(128, 0, 128);
+        }
+        
+        p {
+            font-size: 18px;
+            color: rgb(189, 172, 127);
+        }
+    </style>
+    <script>
+    function showMessage() {
+        alert("Hello Aditya! You just used JavaScript!");
+    }
+
+    function showDetails(){
+        alert("Hey this ia aditya and this is my second day to learn full stakc with claude its greate to learn with it and iam happy that iam starting this journy now instead of waiting that's it bye")
+    }
+    
+    function Detail(){
+        let name = "Aditya";
+        let age = 17;
+        let course = "DIPLOMA";
+        alert("HEY!, Iam "+ name +" My age is :-"+ age +" Iam studing computer science in :-"+ course );
+    }
+
+    function langu(){
+        let c1="Java Script";
+        let c2="NOde.js";
+        alert("The coding language that I have interset is :-"+ c1 +" The second one is :-"+ c2 );
+    }
+
+    function userinp(){
+        let username = prompt("Hey user enter your name :-");
+        let age = prompt ("Enter the user age :-")
+        if(age>=18){
+            alert("Hello "+ username + " ! You are "+ age +" You are eligible to ");
+        }
+        else{
+            alert("Hello "+ username + " ! You are age is "+ age +" You are under age and cannot vote ");
+        }
+
+        let usenum = prompt ("Enter your favourite number buddy");
+        if(usenum>50){
+            alert(usenum +" The given number is largest number");
+        }
+        else{
+            alert(usenum +" The given number is smallest number");
+        }
+    }
+
+    function multitable(){
+        let num = prompt("Enter the number of which you want an multipication table");
+        let result = "";
+        for(let i=1; i<=10; i++){
+            result = result + num +" * "+ i +" = " + (num * i) + "\n";
+        }
+        alert(result);
+    }
+
+    function countdown(){
+        let num = prompt("Enter the number for the count down");
+        let res ="";
+        for(let j=num; j>=1; j--){
+            res = res + j + "\n";
+        }
+        alert(res);
+    }
+
+    function evennum(){
+        let num = prompt("Enter the range of number to print even upto that");
+        let result3 = "";
+        for(let z=0; z<=num; z++){
+            if (z%2==0){
+                result3 = result3 + z +"\n";
+            }
+        }
+        alert(result3)
+    }
+
+    function arrlanguage(){
+        let flangu = [];
+        let  r4 = prompt("Enter the number of favourite language");
+        for(let y=0; y<r4; y++){
+            let input1=prompt("Enter the language "+(y + 1));
+            flangu.push(input1);
+        }
+        alert(flangu);
+    }
+
+    function arroperator(){
+        let count2 = Number(prompt("Enter the number of subjects you want to enter"));
+        let sub = [];
+        alert("Press 'OK' and Enter the subjects name")
+        for(let s=0; s<count2; s++){
+            let subname = prompt("Enter the subject name :-" +(s + 1) + " :-");
+            sub.push(subname);
+            
+        }
+        alert(sub);
+        let choice = prompt("Do you want to remove the last subject (Yes/no)");
+        if(choice=="Yes" || choice=="yes" || choice=="y" || choice=="Y"){
+            sub.pop();
+        }
+        alert(sub);
+
+        let ser = prompt("Enter the subject name to check whether it exists or no");
+        if (sub.includes(ser)){
+            alert(ser + " subject searched in the list");
+        }
+        else{
+            alert(ser + " subject is not searched in the list");
+        }
+        
+        let res6 = "";
+        for (let p=0; p<sub.length; p++){
+            res6 = res6 + sub[p] + "\n";
+        }
+        alert("The subject name in one after another \n" + res6);
+
+        alert("Total subjects are :-" + sub.length);
+    }
+
+    function arr2sub(){
+        let counter=Number(prompt("Enter the number of subject you want to read"));
+        let subjects = [];
+        alert("Press 'OK' to enter the name of the subjects");
+        for(let sub=0; sub<counter; sub++){
+
+            let subname = prompt("Enter the name of the subject "+( sub + 1 ) + " :- ");
+            subjects.push(subname);
+        }
+        alert(subjects.join("\n"));
+
+        let rem = prompt ("Enter the name of the subject to remove :");
+        let lowsub=subjects.map(s => s.toLowerCase());
+        let index2 = lowsub.indexOf(rem.toLowerCase);
+        
+        if(index2 !== -1){
+            
+            
+
+            subjects=subjects.filter(s => s!==index2);
+            alert("The " + rem + " subject is removed")
+        }
+        else {
+            alert(rem+" Is not found");
+        }
+
+        alert("After update array \n"+ subjects.join("\n"))
+    }
+
+    function maping(){
+        let num = [5, 10, 15];
+
+        alert("Before multiplication :- \n"+num);
+        let multiple = num.map(function(n){
+            return n * 2;
+        });
+
+        alert("After multiplication :- \n"+multiple);
+
+    }
+
+
+
+
+    function map2(){
+
+        let col = ["Red","Blue","Green","Blue"];
+alert("Before the filter operation :- \n"+col);
+
+        let fil=col.filter(col => col!=="Blue");
+        alert("After the filter operation :- \n"+fil)
+    }
+
+    function day8prac(){
+        let count = prompt("Enter the number of fruits you want");
+        let fruit = [];
+
+        for (let i = 0; i<count; i++){
+            let frname = prompt("Enter the name of fruit "+(i + 1)+ " :-");
+            fruit.push(frname);
+
+        }
+        alert("The fruits are :- \n"+fruit.join("\n"));
+        for (let j=0; j<fruit.length; j++){
+            alert(fruit[j]);
+        }
+        let ser = prompt("Enter the name of the subject to find");
+        let lowfruit = fruit.map(f => f.toLowerCase());
+        if(lowfruit.includes(ser.toLowerCase())){
+            let found = fruit.indexOf(ser);
+
+            alert(ser + " fruit is found in the array ");
+        }
+        else{
+            alert(ser+" fruit is not found in the array ");
+        }
+
+        alert("The length of fruits array is :-" + fruit.length);
+    }
+
+
+    function day8hm(){
+        let count = prompt("Enter the number of subjects that you want to store ");
+        let subj = [];
+        for (let i=0; i<count; i++){
+            let subname = prompt ("Enter the name of the subject " + (i + 1));
+            subj.push(subname);
+        }
+        alert("The subjects are :-\n" + subj.join("\n"));
+
+        let ser = prompt("Enter the subject name to remove:");
+
+        let lowsub = subj.map(s => s.toLowerCase());
+        let index = lowsub.indexOf(ser.toLowerCase());
+
+        if (index !== -1){
+
+            subj.splice(index,1);
+            alert("The subject "+ser+" is removed");
+        }
+        else{
+            alert("The subject "+ser+" is not in the list");
+        }
+        alert(subj.join("\n"))
+        alert("The total subjects are "+subj.length)
+    }
+
+    function day9(){
+        let count = prompt("Enter the number of subjects to have in this sem");
+        let subjectss=[];
+        for(let i=0; i<count;i++){
+            let subname=prompt("Enter the name of the subject "+(i+1));
+            subjectss.push(subname);
+        }
+        alert("The subjects are :- \n"+subjectss.join("\n"));
+
+        let choice = prompt("Enter choice whether you want to remove/update you list ?");
+        
+        if (choice=="remove" || choice=="r"){
+            let rem=prompt("Enter the name of the subject that you want to remove");
+            let lowsub = subjectss.map(s => s.toLowerCase());
+            let index=lowsub.indexOf(rem.toLowerCase());
+            if(index !== -1){
+                subjectss.splice(index,1);
+                alert(rem+" The subject is removed ");
+
+            }
+            else{
+                alert(rem+" The subject not found");
+            }
+        }
+        else if (choice=="update" || choice=="u") {
+            let oldsub = prompt("Enter the subject that you want to change");
+            let index = subjectss.indexOf(oldsub.toLowerCase());
+            if(index !== -1){
+                let newsub= prompt("Enter the name of the subject that you want to update instead of "+oldsub);
+                subjectss[index]=newsub;
+                alert(newsub+" Updated instead of "+oldsub);
+            }
+        }
+        else{
+            alert (oldsub+" Subject not found in you list");
+        }
+        alert ("After changes the list of your subjects is \n"+subjectss.join("\n")+ " \n"+ "Total subjects are :"+subjectss.length)
+    }
+</script>
+</head>
+<body>
+    <h1>Hello, I'm Aditya!</h1>
+    <p>Welcome to my first webpage. I'm learning full stack development!</p>
+    
+    <h2>About Me</h2>
+    <p>I'm a diploma student interested in building amazing web applications.</p>
+    
+    <h2>My Goals</h2>
+    <ul>
+        <li>Learn HTML, CSS, and JavaScript</li>
+        <li>Master backend development with Node.js</li>
+        <li>Build full stack applications</li>
+    </ul>
+    <h2>Visit My Favorite Websites</h2>
+    <p>Check out these cool sites:</p>
+    <a href="https://www.google.com">Go to Google</a>
+    <br>
+    <a href="https://www.github.com">Go to GitHub</a>
+    <h2> How our tutorial looks like</h2>
+    <p> Welcome to our fullstack road </p>
+    <img src="https://picsum.photos/seed/tech/400/300" alt="Technology">
+
+    <h2>A Cool Image</h2>
+    <img src="https://picsum.photos/400/300" alt="Random beautiful image">
+    <h2> Click on youtube link to open fullstack tutorial!</h2>
+    <a href="https://www.youtube.com/shorts/06ZMHHmIEqs">Go to youtube video</a>
+    <h2>Try JavaScript!</h2>
+    <button onclick="showMessage()">Click Me!</button>
+    <h2>About thw website owner</h2>
+    <button onclick="showDetails()">Click about Me!</button>
+    
+
+    <h2>My complete Details Using variables</h2>
+    <button onclick="Detail()">Show me</button>
+
+    <h2> The programming language that i want to learn and i use it for development :-</h2>
+    <button onclick="langu()">Code</button>
+    <h2>The iamge of programming language is</h2>
+    <img src="data:image/jpeg;base64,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" alt="JavaScript">
+
+    <h2>Week 3 starts here </h2>
+    <button onclick="userinp()">Click here to enter data</button>
+
+    <h2>Week 4 is here</h2>
+    <button onclick="multitable()">See multiplication Table</button>
+    <button onclick="countdown()">countdown</button>
+    <button onclick="evennum()">Even number</button>
+    <h2>Week 5 is here</h2>
+    <button onclick="arrlanguage()">Array language are</button>
+    <button onclick="arroperator()">Subjects</button>
+
+
+    <h2>Day 6 is here</h2>
+    <button onclick="arr2sub()">Operandaaaaa</button>
+    <button onclick="maping()">Task1</button>
+    <button onclick="map2()">Task2</button>
+
+    <h2> Day 8</h2>
+    <button onclick="day8prac()">See fruit</button>
+    <br>
+    <button onclick="day8hm()">Subjects of day 8</button>
+
+    <h2>Day 9</h2>
+    <button onclick="day9()">Subjects list is</button>
+    <br>
+</body>
+</html>
